@@ -1,24 +1,34 @@
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/useAuth';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const handleLogin = (role) => {
+    login({
+      id: role === 'CLIENT' ? 'client-1' : 'tech-1',
+      name: role === 'CLIENT' ? 'Entreprise Safi Port' : 'Aya (Technicienne)',
+      role,
+    });
+    navigate(role === 'CLIENT' ? '/client' : '/technicien');
+  };
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-stone-100">
-      <h2 className="text-2xl font-bold">Bienvenue sur GeoAssist</h2>
-      <p className="text-gray-600">Choisissez un espace pour tester la navigation :</p>
+      <h2 className="text-2xl font-bold text-emerald-950">Connexion GeoAssist</h2>
       <div className="flex gap-4">
         <button
-          onClick={() => navigate('/client')}
-          className="px-4 py-2 bg-emerald-900 text-white rounded"
+          onClick={() => handleLogin('CLIENT')}
+          className="rounded bg-emerald-900 px-4 py-2 text-white hover:bg-emerald-800"
         >
-          Accéder à l'Espace Client
+          Se connecter en tant que Client
         </button>
         <button
-          onClick={() => navigate('/technicien')}
-          className="px-4 py-2 bg-zinc-800 text-white rounded"
+          onClick={() => handleLogin('TECHNICIEN')}
+          className="rounded bg-zinc-800 px-4 py-2 text-white hover:bg-zinc-700"
         >
-          Accéder à l'Espace Technicien
+          Se connecter en tant que Technicien
         </button>
       </div>
     </div>
