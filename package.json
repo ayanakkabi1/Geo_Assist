@@ -1,0 +1,7 @@
+{
+  "name": "geoassist",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix backend & npm run dev --prefix frontend"
+  }
+}

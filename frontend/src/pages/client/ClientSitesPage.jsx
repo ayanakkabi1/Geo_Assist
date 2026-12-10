@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import { requestApi } from '../../lib/api';
 
@@ -54,7 +55,14 @@ export default function ClientSitesPage() {
               : `${filtered.length} site${filtered.length > 1 ? 's' : ''} enregistré${filtered.length > 1 ? 's' : ''}`}
           </p>
         </div>
-        <label className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.12em] text-[#7A7A7A]">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to="/client/sites/nouveau"
+            className="flex h-10 items-center rounded-[3px] bg-[#141414] px-5 text-[12px] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#2A2A2A]"
+          >
+            Nouveau site
+          </Link>
+          <label className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.12em] text-[#7A7A7A]">
           Secteur
           <select
             value={secteurFilter}
@@ -68,7 +76,8 @@ export default function ClientSitesPage() {
               </option>
             ))}
           </select>
-        </label>
+          </label>
+        </div>
       </header>
 
       {error && (
