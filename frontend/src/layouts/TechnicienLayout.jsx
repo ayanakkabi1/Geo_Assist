@@ -1,18 +1,88 @@
-import { Link, Outlet } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useAuth } from '../context/useAuth';
+
+const linkClass = ({ isActive }) =>
+  `text-[12px] font-semibold uppercase tracking-[0.18em] transition ${
+    isActive ? 'text-white' : 'text-[#9A9A9A] hover:text-white'
+  }`;
+
+const mobileLinkClass = ({ isActive }) =>
+  `block rounded-[3px] px-3 py-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] transition ${
+    isActive ? 'bg-[#2A2A2A] text-white' : 'text-[#9A9A9A] hover:bg-[#1E1E1E] hover:text-white'
+  }`;
 
 export default function TechnicienLayout() {
+  const { user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-zinc-900 text-white px-6 py-4 flex justify-between items-center">
-        <h1 className="font-bold text-lg">GeoAssist — Espace Technicien</h1>
-        <nav className="flex gap-4 text-sm">
-          <Link to="/technicien" className="hover:underline">Demandes proches</Link>
-          <Link to="/technicien/missions" className="hover:underline">Mes Missions</Link>
-          <Link to="/login" className="text-amber-300 hover:underline">Changer de rôle</Link>
-        </nav>
+    <div className="min-h-screen flex flex-col bg-[#EAEAEA]">
+      <header className="bg-[#141414] px-4 py-3 sm:px-6">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="h-4 w-[3px] bg-[#F24E1E]" />
+            <Link to="/technicien" className="text-[15px] font-black uppercase tracking-[0.28em] text-white">
+              GeoAssist
+            </Link>
+          </div>
+
+          <nav className="hidden items-center gap-8 md:flex">
+            <NavLink to="/technicien" end className={linkClass}>
+              Demandes proches
+            </NavLink>
+            <NavLink to="/technicien/missions" className={linkClass}>
+              Mes missions
+            </NavLink>
+          </nav>
+
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="hidden text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9A9A] lg:block">
+              {user?.email}
+            </span>
+            <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#343434] text-[10px] font-bold uppercase tracking-wide text-white">
+              Technicien
+            </span>
+            <Link
+              to="/login"
+              className="hidden text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9A9A] hover:text-white sm:block"
+            >
+              Quitter
+            </Link>
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-[3px] border border-[#333] md:hidden"
+            >
+              <span className={`h-[2px] w-5 bg-white transition ${menuOpen ? 'translate-y-[5px] rotate-45' : ''}`} />
+              <span className={`h-[2px] w-5 bg-white transition ${menuOpen ? 'opacity-0' : ''}`} />
+              <span className={`h-[2px] w-5 bg-white transition ${menuOpen ? '-translate-y-[5px] -rotate-45' : ''}`} />
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <nav className="mt-3 flex flex-col gap-1 border-t border-[#2A2A2A] pt-3 md:hidden">
+            <NavLink to="/technicien" end className={mobileLinkClass} onClick={() => setMenuOpen(false)}>
+              Demandes proches
+            </NavLink>
+            <NavLink to="/technicien/missions" className={mobileLinkClass} onClick={() => setMenuOpen(false)}>
+              Mes missions
+            </NavLink>
+            <Link
+              to="/login"
+              onClick={() => setMenuOpen(false)}
+              className="mt-1 border-t border-[#2A2A2A] px-3 py-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#9A9A9A]"
+            >
+              Quitter
+            </Link>
+          </nav>
+        )}
       </header>
 
-      <main className="flex-1 p-6 bg-stone-50">
+      <main className="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
         <Outlet />
       </main>
     </div>

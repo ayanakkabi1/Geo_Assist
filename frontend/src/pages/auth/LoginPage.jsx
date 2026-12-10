@@ -40,7 +40,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex h-screen w-full overflow-hidden bg-[#EAEAEA]">
+    <main className="flex min-h-screen w-full flex-col overflow-y-auto bg-[#EAEAEA] lg:h-screen lg:overflow-hidden">
       {/* Panneau Carbon — 744px */}
       <section
         className="relative hidden w-[51.67%] flex-col justify-between overflow-hidden bg-[#141414] px-16 py-12 lg:flex"
@@ -62,19 +62,12 @@ export default function LoginPage() {
             La plateforme de gestion des interventions terrain : signalez une panne,
             localisez vos sites et suivez le traitement par les techniciens.
           </p>
-          <p className="mt-6 text-[12px] uppercase tracking-[0.18em] text-[#858585]">
-            Clients &amp; techniciens — un seul portail
-          </p>
+          
+
+          
         </div>
 
-        <div className="border-t border-[#353535] pt-5">
-          <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#16845B]" />
-            <p className="text-[12px] tracking-wide text-[#D5D5D5]">
-              OPÉRATIONNEL · API SAINE · BASE DE DONNÉES CONNECTÉE
-            </p>
-          </div>
-        </div>
+        
       </section>
 
       {/* Panneau formulaire — 696px */}
@@ -180,7 +173,7 @@ export default function LoginPage() {
       </section>
 
       {/* Fallback mobile : panneau sombre simplifié */}
-      <section className="flex flex-1 flex-col bg-[#141414] px-8 py-10 text-white lg:hidden">
+      <section className="flex flex-1 flex-col overflow-y-auto bg-[#141414] px-6 py-10 text-white sm:px-8 lg:hidden">
         <p className="text-[20px] font-black tracking-tight">GEOASSIST</p>
         <div className="mt-8 h-1 w-13 bg-[#F24E1E]" />
         <h1 className="mt-10 text-[36px] font-black leading-[1.05] tracking-tight">

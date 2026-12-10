@@ -8,7 +8,9 @@ import TechnicienLayout from "../layouts/TechnicienLayout";
 import LoginPage from "../pages/auth/LoginPage";
 import ClientDashboard from "../pages/client/ClientDashboard";
 import ClientSitesPage from "../pages/client/ClientSitesPage";
+import ClientSiteFormPage from "../pages/client/ClientSiteFormPage";
 import ClientReportsPage from "../pages/client/ClientReportsPage";
+import ClientSecteursPage from "../pages/client/ClientSecteursPage";
 import TechDashboard from "../pages/technicien/TechDashboard";
 import TechMissionsPage from "../pages/technicien/TechMissionsPage";
 
@@ -26,7 +28,9 @@ const router = createBrowserRouter([
     element: <ClientLayout />,
     children: [
       { index: true, element: <ClientDashboard /> },
+      { path: "sites/nouveau", element: <ClientSiteFormPage /> },
       { path: "sites", element: <ClientSitesPage /> },
+      { path: "secteurs", element: <ClientSecteursPage /> },
       { path: "signalements", element: <ClientReportsPage /> },
     ],
   },
