@@ -1,0 +1,265 @@
+<mxfile host="65bd71144e">
+    <diagram name="Cas d&#39;utilisation GeoAssist" id="geoassist-uc">
+        <mxGraphModel dx="1559" dy="1309" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="actor_client" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Client" vertex="1">
+                    <mxGeometry height="110" width="60" x="60" y="560" as="geometry"/>
+                </mxCell>
+                <mxCell id="actor_technicien" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Technicien" vertex="1">
+                    <mxGeometry height="110" width="60" x="60" y="1150" as="geometry"/>
+                </mxCell>
+                <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=14;fillColor=none;strokeColor=#000000;" value="GeoAssist — Interventions techniques de proximité" vertex="1">
+                    <mxGeometry height="1200" width="920" x="300" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Se connecter / Se déconnecter" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter les secteurs actifs" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter ses sites" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="264" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Créer un site localisé" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="356" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Modifier les informations d&#39;un site" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="448" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Signaler une panne" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter et filtrer ses interventions (statut, secteur)" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="632" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter le détail et le journal d&#39;une intervention" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="724" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Ajouter une note au journal" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="816" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_c10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter le tableau de bord statistiques (secteur, période)" vertex="1">
+                    <mxGeometry height="64" width="280" x="340" y="908" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Se connecter / Se déconnecter" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Déclarer sa disponibilité" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Enregistrer sa dernière position GPS" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="264" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Saisir sa position manuellement sur la carte" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="356" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Rechercher des interventions proches (0,1 – 50 km)" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="448" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Prendre en charge une intervention" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter ses missions affectées" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="632" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Démarrer une intervention (En cours)" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="724" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Clôturer une intervention (Terminée)" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="816" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter le détail et le journal d&#39;une intervention" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="908" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_t11" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Ajouter une note au journal" vertex="1">
+                    <mxGeometry height="64" width="320" x="880" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_a1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="S&#39;authentifier (JWT)" vertex="1">
+                    <mxGeometry height="64" width="200" x="660" y="1100" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_a2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Valider les coordonnées GeoJSON" vertex="1">
+                    <mxGeometry height="64" width="200" x="660" y="392" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_a3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Sélectionner un site en secteur actif" vertex="1">
+                    <mxGeometry height="64" width="200" x="660" y="704" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_a4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Vérifier l&#39;éligibilité du technicien (disponible, géolocalisé, sans mission active)" vertex="1">
+                    <mxGeometry height="80" width="220" x="650" y="496" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_a5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Vérifier l&#39;éligibilité et le rayon en temps réel" vertex="1">
+                    <mxGeometry height="64" width="220" x="650" y="608" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_a6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Enregistrer une entrée horodatée dans le journal" vertex="1">
+                    <mxGeometry height="64" width="200" x="660" y="816" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac1" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac2" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac3" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac4" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac5" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac6" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac7" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c7">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac8" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac9" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c9">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ac10" edge="1" parent="1" source="actor_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_c10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at1" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at2" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at3" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at4" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at5" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at6" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at7" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t7">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at8" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at9" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t9">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at10" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_at11" edge="1" parent="1" source="actor_technicien" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="uc_t11">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c2" edge="1" parent="1" source="uc_c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c3" edge="1" parent="1" source="uc_c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c4" edge="1" parent="1" source="uc_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c5" edge="1" parent="1" source="uc_c5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c6" edge="1" parent="1" source="uc_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c7" edge="1" parent="1" source="uc_c7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c8" edge="1" parent="1" source="uc_c8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c9" edge="1" parent="1" source="uc_c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c10" edge="1" parent="1" source="uc_c10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t2" edge="1" parent="1" source="uc_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t3" edge="1" parent="1" source="uc_t3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t4" edge="1" parent="1" source="uc_t4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t5" edge="1" parent="1" source="uc_t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t6" edge="1" parent="1" source="uc_t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t7" edge="1" parent="1" source="uc_t7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t8" edge="1" parent="1" source="uc_t8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t9" edge="1" parent="1" source="uc_t9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t10" edge="1" parent="1" source="uc_t10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t11" edge="1" parent="1" source="uc_t11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a1" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c4_c2" edge="1" parent="1" source="uc_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_c2" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c4_a2" edge="1" parent="1" source="uc_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a2" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c6_a3" edge="1" parent="1" source="uc_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a3" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_c6_a6" edge="1" parent="1" source="uc_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a6" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t5_a4" edge="1" parent="1" source="uc_t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a4" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t6_a5" edge="1" parent="1" source="uc_t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a5" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t6_a6" edge="1" parent="1" source="uc_t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a6" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t8_a6" edge="1" parent="1" source="uc_t8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a6" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_inc_t9_a6" edge="1" parent="1" source="uc_t9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" target="uc_a6" value="&lt;&lt;include&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ext_t4_t3" edge="1" parent="1" source="uc_t4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;" target="uc_t3" value="&lt;&lt;extend&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ext_t6_t5" edge="1" parent="1" source="uc_t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;" target="uc_t5" value="&lt;&lt;extend&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ext_t8_t7" edge="1" parent="1" source="uc_t8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;" target="uc_t7" value="&lt;&lt;extend&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ext_t9_t7" edge="1" parent="1" source="uc_t9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;" target="uc_t7" value="&lt;&lt;extend&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ext_c9_c8" edge="1" parent="1" source="uc_c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;" target="uc_c8" value="&lt;&lt;extend&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ext_t11_t10" edge="1" parent="1" source="uc_t11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;" target="uc_t10" value="&lt;&lt;extend&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
