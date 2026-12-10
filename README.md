@@ -17,3 +17,6 @@ SEED_PASSWORD='choose-a-development-password' npm run seed
 ```
 
 Le script utilise `MONGO_URI` depuis `backend/.env`, crée ou met à jour deux clients, deux techniciens, trois secteurs, six sites et dix interventions. Les comptes de seed utilisent les adresses `client1@geoassist.local`, `client2@geoassist.local`, `tech1@geoassist.local` et `tech2@geoassist.local`, avec le mot de passe fourni via `SEED_PASSWORD`.
+
+## UI/UX Design (Figma)
+- **Main Screens Mockups (Login, Client, Technician, Map, Detail):** [View on Figma](https://www.figma.com/design/03Ud53524hUvNp4YsrxTWo/geoassist?node-id=0-1&p=f&t=2IO4g7lMQhw3et6a-0)
