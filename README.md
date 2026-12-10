@@ -8,6 +8,18 @@ renvoie un token et le profil utilisateur. `GET /api/auth/me` renvoie le profil
 associé au token envoyé dans l’en-tête `Authorization: Bearer <token>`.
 Les identifiants invalides et les tokens absents ou invalides renvoient `401`.
 
+## Catalogue des secteurs
+
+`GET /api/secteurs` (authentification JWT requise) renvoie le catalogue trié
+par libellé. Le paramètre facultatif `actifs=true` limite la réponse aux
+secteurs actifs; `actifs=false` ou l'absence du paramètre renvoie tous les
+secteurs. La réponse contient `{ "success": true, "secteurs": [...] }`.
+
+## Sites client
+
+`GET /api/sites` (JWT client requis) ne renvoie que les sites associés au client
+connecté.
+
 ## Données de développement
 
 Depuis le dossier `backend`, lance le seed avec un mot de passe de développement défini dans l’environnement :
