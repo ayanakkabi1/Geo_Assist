@@ -1,5 +1,13 @@
 # Geo_Assist
 
+## Authentification backend
+
+Configurez `JWT_SECRET` dans `backend/.env` avec une valeur secrète aléatoire.
+`POST /api/auth/login` accepte `{ "email": "...", "password": "..." }` et
+renvoie un token et le profil utilisateur. `GET /api/auth/me` renvoie le profil
+associé au token envoyé dans l’en-tête `Authorization: Bearer <token>`.
+Les identifiants invalides et les tokens absents ou invalides renvoient `401`.
+
 ## Données de développement
 
 Depuis le dossier `backend`, lance le seed avec un mot de passe de développement défini dans l’environnement :
