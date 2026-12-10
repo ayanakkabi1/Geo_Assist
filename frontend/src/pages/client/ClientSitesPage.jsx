@@ -119,6 +119,17 @@ export default function ClientSitesPage() {
                 <p className="mt-1 text-[13px] font-medium text-[#141414]">
                   {site.secteur?.libelle ?? 'Secteur indisponible'}
                 </p>
+                {site.hasInterventions && (
+                  <p className="mt-2 inline-flex rounded-full bg-[#FFF0EA] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#F24E1E]">
+                    Signalé — position verrouillée
+                  </p>
+                )}
+                <Link
+                  to={`/client/sites/${site._id}/edit`}
+                  className="mt-3 inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#141414] underline decoration-[#BDBDBD] underline-offset-2 hover:text-[#F24E1E]"
+                >
+                  Modifier
+                </Link>
               </div>
             </li>
           ))}
