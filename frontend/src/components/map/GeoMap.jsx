@@ -17,7 +17,7 @@ export default function GeoMap({
   markers = [],
 }) {
   return (
-    <div className="h-[450px] w-full overflow-hidden rounded-lg border border-stone-300 shadow-sm">
+    <div className="h-[320px] w-full overflow-hidden rounded-[3px] border border-[#D4D4D4] bg-[#E7E9E7] sm:h-[450px]">
       <MapContainer center={center} zoom={zoom} className="h-full w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

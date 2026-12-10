@@ -1,29 +1,151 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
+import { requestApi } from '../../lib/api';
 import GeoMap from '../../components/map/GeoMap';
 
 export default function ClientDashboard() {
-  const { user } = useAuth();
-  const sampleSites = [
-    {
-      id: 1,
-      title: 'Site Industriel Nord',
-      position: [32.305, -9.235],
-      description: 'Secteur actif',
-    },
-    {
-      id: 2,
-      title: 'Entrepôt Sud',
-      position: [32.288, -9.242],
-      description: '1 panne signalée',
-    },
-  ];
+  const { user, token } = useAuth();
+  const [sites, setSites] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+
+    requestApi('/api/sites', token)
+      .then((result) => {
+        if (active) setSites(result.sites ?? []);
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  const markers = sites
+    .filter((site) => site.location?.coordinates)
+    .map((site) => ({
+      id: site._id,
+      title: site.nom,
+      position: [site.location.coordinates[1], site.location.coordinates[0]],
+      description: site.secteur?.libelle ?? site.adresse,
+    }));
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-xl font-semibold">
-        Bienvenue, {user?.name || 'Client'}
-      </h2>
-      <GeoMap markers={sampleSites} />
-    </div>
+    <section className="space-y-6">
+      <header>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A7A7A]">
+          Espace client
+        </p>
+        <h2 className="mt-2 text-[26px] font-black tracking-tight text-[#141414] sm:text-[32px]">
+          Tableau de bord
+        </h2>
+        <p className="mt-1 text-[13px] text-[#7A7A7A]">
+          Bienvenue, {user?.name || user?.email || 'Client'} — voici l’état de vos sites.
+        </p>
+      </header>
+
+      {error && (
+        <p role="alert" className="rounded-[3px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+          {error}
+        </p>
+      )}
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A7A7A]">
+                Sites
+              </p>
+              <p className="mt-2 text-[28px] font-black tracking-tight text-[#141414]">
+                {loading ? '—' : sites.length}
+              </p>
+            </div>
+            <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A7A7A]">
+                Secteurs
+              </p>
+              <p className="mt-2 text-[28px] font-black tracking-tight text-[#141414]">
+                {loading ? '—' : new Set(sites.map((s) => s.secteur?._id).filter(Boolean)).size}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#7A7A7A]">
+                Mes sites
+              </h3>
+              <Link
+                to="/client/sites"
+                className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#141414] underline decoration-[#BDBDBD] underline-offset-2 hover:text-[#F24E1E]"
+              >
+                Tout voir
+              </Link>
+            </div>
+
+            {loading ? (
+              <p className="mt-4 text-[13px] text-[#7A7A7A]">Chargement…</p>
+            ) : sites.length === 0 ? (
+              <p className="mt-4 text-[13px] text-[#7A7A7A]">Aucun site enregistré.</p>
+            ) : (
+              <ul className="mt-4 space-y-3">
+                {sites.slice(0, 5).map((site) => (
+                  <li
+                    key={site._id}
+                    className="flex items-start justify-between gap-3 border-b border-[#EFEFEF] pb-3 last:border-0 last:pb-0"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[14px] font-bold text-[#141414]">
+                        {site.nom}
+                      </p>
+                      <p className="mt-0.5 truncate text-[12px] text-[#7A7A7A]">
+                        {site.adresse}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-[11px] font-medium uppercase tracking-[0.1em] text-[#16845B]">
+                      {site.secteur?.libelle ?? '—'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <Link
+              to="/client/signalements"
+              className="mt-5 flex h-11 w-full items-center justify-center rounded-[3px] bg-[#F24E1E] text-[12px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#D63F14]"
+            >
+              Nouveau signalement
+            </Link>
+          </div>
+        </div>
+
+        <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-4 sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#7A7A7A]">
+              Carte des sites
+            </h3>
+            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A7A7A]">
+              {markers.length} marqueur{markers.length > 1 ? 's' : ''}
+            </span>
+          </div>
+          {markers.length > 0 ? (
+            <GeoMap markers={markers} />
+          ) : (
+            <div className="flex h-[320px] items-center justify-center rounded-[3px] border border-[#D4D4D4] bg-[#E7E9E7] text-[13px] text-[#7A7A7A] sm:h-[450px]">
+              {loading ? 'Chargement de la carte…' : 'Aucun site géolocalisé.'}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
