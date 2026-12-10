@@ -19,7 +19,7 @@ async function getSectorsHandler(req, res) {
 
   res.status(200).json({ success: true, secteurs });
 }
-m
+
 const handleGetSectors = asyncHandler(getSectorsHandler);
 
 function getSectors(req, res, next) {
