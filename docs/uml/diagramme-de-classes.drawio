@@ -1,0 +1,175 @@
+<mxfile host="65bd71144e">
+    <diagram id="geoassist-class-diagram" name="Diagramme de classes">
+        <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1320" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+
+                <!-- ===== Types et enumerations ===== -->
+                <mxCell id="roleUtilisateur" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#FFF9C4;strokeColor=#F9A825;" value="&lt;b&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt; RoleUtilisateur&lt;/b&gt;&lt;hr/&gt;CLIENT&lt;br/&gt;TECHNICIEN" vertex="1">
+                    <mxGeometry height="90" width="220" x="60" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="geoPoint" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#ECEFF1;strokeColor=#607D8B;" value="&lt;b&gt;&amp;lt;&amp;lt;datatype&amp;gt;&amp;gt; GeoPoint&lt;/b&gt;&lt;hr/&gt;- type : String = &amp;quot;Point&amp;quot;&lt;br/&gt;- coordinates : Double[2]  // [longitude, latitude]&lt;hr/&gt;+ estValide() : Boolean  // lon [-180..180], lat [-90..90]" vertex="1">
+                    <mxGeometry height="120" width="300" x="360" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="statutIntervention" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#FFF9C4;strokeColor=#F9A825;" value="&lt;b&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt; StatutIntervention&lt;/b&gt;&lt;hr/&gt;A_PRENDRE_EN_CHARGE&lt;br/&gt;AFFECTEE&lt;br/&gt;EN_COURS&lt;br/&gt;TERMINEE" vertex="1">
+                    <mxGeometry height="120" width="280" x="760" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="typeEntreeJournal" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#FFF9C4;strokeColor=#F9A825;" value="&lt;b&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt; TypeEntreeJournal&lt;/b&gt;&lt;hr/&gt;CREATION&lt;br/&gt;PRISE_EN_CHARGE&lt;br/&gt;DEMARRAGE&lt;br/&gt;CLOTURE&lt;br/&gt;NOTE" vertex="1">
+                    <mxGeometry height="140" width="280" x="1120" y="60" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== Classes metier ===== -->
+                <mxCell id="user" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#E1F5FE;strokeColor=#0288D1;" value="&lt;b&gt;User&lt;/b&gt;&lt;hr/&gt;- id : ObjectId&lt;br/&gt;- nom : String&lt;br/&gt;- email : String {unique, normalise}&lt;br/&gt;- password : String {hashe}&lt;br/&gt;- role : RoleUtilisateur&lt;br/&gt;- disponible : Boolean = false&lt;br/&gt;- location : GeoPoint [0..1]&lt;br/&gt;- locationUpdatedAt : Date [0..1]&lt;hr/&gt;+ verifierMotDePasse(plainPassword : String) : Boolean&lt;br/&gt;+ declarerDisponibilite(etat : Boolean) : void&lt;br/&gt;+ mettreAJourPosition(point : GeoPoint) : void&lt;br/&gt;+ estEligiblePriseEnCharge() : Boolean" vertex="1">
+                    <mxGeometry height="300" width="380" x="60" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="site" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#FFF3E0;strokeColor=#F57C00;" value="&lt;b&gt;Site&lt;/b&gt;&lt;hr/&gt;- id : ObjectId&lt;br/&gt;- nom : String&lt;br/&gt;- adresse : String&lt;br/&gt;- location : GeoPoint&lt;br/&gt;- createdAt : Date&lt;hr/&gt;+ estFige() : Boolean&lt;br/&gt;+ modifierInformations(nom : String, adresse : String, secteur : Secteur, location : GeoPoint) : void" vertex="1">
+                    <mxGeometry height="200" width="340" x="560" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="secteur" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#E8F5E9;strokeColor=#388E3C;" value="&lt;b&gt;Secteur&lt;/b&gt;&lt;hr/&gt;- id : ObjectId&lt;br/&gt;- code : String {unique, normalise}&lt;br/&gt;- libelle : String&lt;br/&gt;- actif : Boolean = true&lt;hr/&gt;+ estActif() : Boolean" vertex="1">
+                    <mxGeometry height="160" width="300" x="1000" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="journalEntry" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#FBE9E7;strokeColor=#D84315;" value="&lt;b&gt;JournalEntry&lt;/b&gt;&lt;hr/&gt;- id : ObjectId&lt;br/&gt;- type : TypeEntreeJournal&lt;br/&gt;- statut : StatutIntervention [0..1]&lt;br/&gt;- texte : String [0..1]  // 1-1000 car. si type = NOTE&lt;br/&gt;- date : Date" vertex="1">
+                    <mxGeometry height="170" width="400" x="60" y="770" as="geometry"/>
+                </mxCell>
+                <mxCell id="intervention" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontSize=12;spacing=8;spacingLeft=12;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;rounded=1;shadow=1;align=left;fillColor=#F3E5F5;strokeColor=#7B1FA2;" value="&lt;b&gt;Intervention&lt;/b&gt;&lt;hr/&gt;- id : ObjectId&lt;br/&gt;- titre : String&lt;br/&gt;- description : String&lt;br/&gt;- location : GeoPoint  // copie figee du site (index 2dsphere)&lt;br/&gt;- statut : StatutIntervention = A_PRENDRE_EN_CHARGE&lt;br/&gt;- createdAt : Date&lt;br/&gt;- dateCloture : Date [0..1]&lt;hr/&gt;+ prendreEnCharge(technicien : User, rayonKm : Double) : void&lt;br/&gt;+ demarrer(technicien : User) : void&lt;br/&gt;+ cloturer(technicien : User) : void&lt;br/&gt;+ ajouterNote(auteur : User, texte : String) : void&lt;br/&gt;+ calculerDureeResolutionMinutes() : Double" vertex="1">
+                    <mxGeometry height="320" width="440" x="560" y="770" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== Notes UML ===== -->
+                <mxCell id="noteAffectation" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFDE7;strokeColor=#F9A825;fontSize=11;align=left;spacing=6;" value="Contrainte metier : un technicien ne peut avoir au maximum qu'une seule intervention active (AFFECTEE ou EN_COURS) simultanement." vertex="1">
+                    <mxGeometry height="80" width="560" x="480" y="1150" as="geometry"/>
+                </mxCell>
+                <mxCell id="noteComposition" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFDE7;strokeColor=#F9A825;fontSize=11;align=left;spacing=6;" value="Une intervention nait avec au moins 1 entree de creation ; les entrees n'existent pas sans l'intervention (composition stricte)." vertex="1">
+                    <mxGeometry height="80" width="380" x="60" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="titre" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" value="Diagramme de classes - GeoAssist (UML 2.5)" vertex="1">
+                    <mxGeometry height="30" width="500" x="60" y="15" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== Associations ===== -->
+                <mxCell id="ePossede" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="site" value="possede">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ePossede_a" connectable="0" parent="ePossede" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1 (client)" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="ePossede_b" connectable="0" parent="ePossede" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eSignale" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=0.62;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="intervention" value="signale">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="296" y="690"/>
+                            <mxPoint x="692" y="690"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eSignale_a" connectable="0" parent="eSignale" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1 (client)" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eSignale_b" connectable="0" parent="eSignale" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eAffectation" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=0.82;exitY=1;exitDx=0;exitDy=0;entryX=0.58;entryY=0;entryDx=0;entryDy=0;" target="intervention" value="prend en charge">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="371" y="715"/>
+                            <mxPoint x="815" y="715"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eAffectation_a" connectable="0" parent="eAffectation" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..1 (technicien)" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eAffectation_b" connectable="0" parent="eAffectation" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eRegroupe" edge="1" parent="1" source="secteur" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" target="site" value="regroupe">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eRegroupe_a" connectable="0" parent="eRegroupe" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eRegroupe_b" connectable="0" parent="eRegroupe" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eClasse" edge="1" parent="1" source="secteur" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="intervention" value="classe">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1150" y="705"/>
+                            <mxPoint x="912" y="705"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eClasse_a" connectable="0" parent="eClasse" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eClasse_b" connectable="0" parent="eClasse" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eOrigine" edge="1" parent="1" source="site" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=0.93;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;" target="intervention" value="fait l'objet de">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eOrigine_a" connectable="0" parent="eOrigine" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eOrigine_b" connectable="0" parent="eOrigine" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eComposition" edge="1" parent="1" source="intervention" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;startArrow=diamond;startFill=1;startSize=14;endArrow=none;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="journalEntry" value="contient">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eComposition_a" connectable="0" parent="eComposition" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eComposition_b" connectable="0" parent="eComposition" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eTracabilite" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;endArrow=none;exitX=0.28;exitY=1;exitDx=0;exitDy=0;entryX=0.28;entryY=0;entryDx=0;entryDy=0;" target="journalEntry" value="redige / declenche">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eTracabilite_a" connectable="0" parent="eTracabilite" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="1 (auteur)" vertex="1">
+                    <mxGeometry relative="1" x="-0.8" y="-12" as="geometry"/>
+                </mxCell>
+                <mxCell id="eTracabilite_b" connectable="0" parent="eTracabilite" style="edgeLabel;html=1;resizable=0;align=center;verticalAlign=bottom;fontStyle=1;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.8" y="-12" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== Dependances d'utilisation de type valeur ===== -->
+                <mxCell id="dUserGeo" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeWidth=1.2;endArrow=open;endSize=8;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.47;entryY=1;entryDx=0;entryDy=0;" target="geoPoint" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="193" y="240"/>
+                            <mxPoint x="501" y="240"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dSiteGeo" edge="1" parent="1" source="site" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeWidth=1.2;endArrow=open;endSize=8;exitX=0.68;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" target="geoPoint" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="791" y="265"/>
+                            <mxPoint x="600" y="265"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dIntvGeo" edge="1" parent="1" source="intervention" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeWidth=1.2;endArrow=open;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.95;entryY=1;entryDx=0;entryDy=0;" target="geoPoint" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1420" y="940"/>
+                            <mxPoint x="1420" y="235"/>
+                            <mxPoint x="645" y="235"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
