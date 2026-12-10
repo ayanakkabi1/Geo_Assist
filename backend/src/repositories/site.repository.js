@@ -6,6 +6,12 @@ function findByClient(clientId) {
     .sort({ nom: 1 });
 }
 
-const siteRepository = { findByClient };
+function create(siteData) {
+  return Site.create(siteData).then((site) =>
+    site.populate("secteur", "code libelle isActive"),
+  );
+}
+
+const siteRepository = { findByClient, create };
 
 export default siteRepository;

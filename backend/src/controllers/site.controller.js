@@ -8,8 +8,22 @@ async function getMySitesHandler(req, res) {
 
 const handleGetMySites = asyncHandler(getMySitesHandler);
 
+async function createMySiteHandler(req, res) {
+  const site = await siteService.createClientSite(
+    req.auth.userId,
+    req.validatedBody,
+  );
+  res.status(201).json({ success: true, site });
+}
+
+const handleCreateMySite = asyncHandler(createMySiteHandler);
+
 function getMySites(req, res, next) {
   return handleGetMySites(req, res, next);
 }
 
-export { getMySites };
+function createMySite(req, res, next) {
+  return handleCreateMySite(req, res, next);
+}
+
+export { createMySite, getMySites };
