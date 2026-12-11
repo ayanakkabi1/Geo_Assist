@@ -49,9 +49,13 @@ export default function TechnicienMapCard({
   markers = [],
   loading = false,
   error = '',
+  radiusKm: radiusKmProp,
+  onRadiusChange,
 }) {
   const { user } = useAuth();
-  const [radiusKm, setRadiusKm] = useState(10);
+  const [internalRadius, setInternalRadius] = useState(10);
+  const radiusKm = radiusKmProp ?? internalRadius;
+  const setRadiusKm = onRadiusChange ?? setInternalRadius;
 
   const userPosition = user?.lastPosition?.coordinates
     ? [user.lastPosition.coordinates[1], user.lastPosition.coordinates[0]]
