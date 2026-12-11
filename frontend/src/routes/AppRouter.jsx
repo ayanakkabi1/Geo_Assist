@@ -5,6 +5,8 @@ import {
 } from "react-router-dom";
 import ClientLayout from "../layouts/ClientLayout";
 import TechnicienLayout from "../layouts/TechnicienLayout";
+import RequireRole from "../components/RequireRole";
+import GuestOnly from "../components/GuestOnly";
 import LoginPage from "../pages/auth/LoginPage";
 import ClientDashboard from "../pages/client/ClientDashboard";
 import ClientSitesPage from "../pages/client/ClientSitesPage";
@@ -16,6 +18,7 @@ import ClientReportDetailPage from "../pages/client/ClientReportDetailPage";
 import ClientSecteursPage from "../pages/client/ClientSecteursPage";
 import TechDashboard from "../pages/technicien/TechDashboard";
 import TechMissionsPage from "../pages/technicien/TechMissionsPage";
+import TechMissionDetailPage from "../pages/technicien/TechMissionDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -24,11 +27,19 @@ const router = createBrowserRouter([
   },
   {
     path: "/login",
-    element: <LoginPage />,
+    element: (
+      <GuestOnly>
+        <LoginPage />
+      </GuestOnly>
+    ),
   },
   {
     path: "/client",
-    element: <ClientLayout />,
+    element: (
+      <RequireRole role="CLIENT">
+        <ClientLayout />
+      </RequireRole>
+    ),
     children: [
       { index: true, element: <ClientDashboard /> },
       { path: "sites/nouveau", element: <ClientSiteFormPage /> },
@@ -42,9 +53,14 @@ const router = createBrowserRouter([
   },
   {
     path: "/technicien",
-    element: <TechnicienLayout />,
+    element: (
+      <RequireRole role="TECHNICIEN">
+        <TechnicienLayout />
+      </RequireRole>
+    ),
     children: [
       { index: true, element: <TechDashboard /> },
+      { path: "missions/:id", element: <TechMissionDetailPage /> },
       { path: "missions", element: <TechMissionsPage /> },
     ],
   },
