@@ -11,5 +11,22 @@ const listInterventionQueryValidator = z.object({
   secteur: z.string().regex(/^[a-f\d]{24}$/i, "A valid sector ID is required").optional(),
 });
 
-export { listInterventionQueryValidator };
+const nearbyInterventionQueryValidator = z.object({
+  rayon: z.coerce.number().finite().min(0.1).max(50).default(5),
+});
+
+const updateInterventionStatusValidator = z.object({
+  statut: z.enum(["EN_COURS", "TERMINEE"]),
+});
+
+const addInterventionNoteValidator = z.object({
+  texte: z.string().trim().min(1).max(1000),
+});
+
+export {
+  listInterventionQueryValidator,
+  nearbyInterventionQueryValidator,
+  updateInterventionStatusValidator,
+  addInterventionNoteValidator,
+};
 export default createInterventionValidator;

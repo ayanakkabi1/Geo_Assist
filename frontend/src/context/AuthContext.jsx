@@ -20,6 +20,16 @@ export function AuthProvider({ children }) {
     setSession(nextSession);
   };
 
+  const updateUser = (patch) => {
+    setSession((current) => {
+      if (!current) return current;
+      const nextUser = { ...(current.user ?? current), ...patch };
+      const nextSession = current.user ? { ...current, user: nextUser } : nextUser;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSession));
+      return nextSession;
+    });
+  };
+
   const logout = () => {
     localStorage.removeItem(STORAGE_KEY);
     setSession(null);
@@ -33,6 +43,7 @@ export function AuthProvider({ children }) {
         token,
         login,
         logout,
+        updateUser,
         isAuthenticated: Boolean(user),
       }}
     >
