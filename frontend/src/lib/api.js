@@ -12,7 +12,10 @@ export async function requestApi(path, token, options = {}) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(result.message || 'La requête a échoué.');
+    const error = new Error(result.message || 'La requête a échoué.');
+    error.status = response.status;
+    error.details = result.details ?? null;
+    throw error;
   }
   return result;
 }

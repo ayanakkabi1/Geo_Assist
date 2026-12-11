@@ -15,5 +15,18 @@ const nearbyInterventionQueryValidator = z.object({
   rayon: z.coerce.number().finite().min(0.1).max(50).default(5),
 });
 
-export { listInterventionQueryValidator, nearbyInterventionQueryValidator };
+const updateInterventionStatusValidator = z.object({
+  statut: z.enum(["EN_COURS", "TERMINEE"]),
+});
+
+const addInterventionNoteValidator = z.object({
+  texte: z.string().trim().min(1).max(1000),
+});
+
+export {
+  listInterventionQueryValidator,
+  nearbyInterventionQueryValidator,
+  updateInterventionStatusValidator,
+  addInterventionNoteValidator,
+};
 export default createInterventionValidator;
