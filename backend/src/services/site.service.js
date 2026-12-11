@@ -1,9 +1,15 @@
 import AppError from "../errors/AppError.js";
 import sectorRepository from "../repositories/sector.repository.js";
 import siteRepository from "../repositories/site.repository.js";
+import interventionRepository from "../repositories/intervention.repository.js";
 
-function listClientSites(clientId) {
-  return siteRepository.findByClient(clientId);
+async function listClientSites(clientId) {
+  const [sites, reportedSiteIds] = await Promise.all([
+    siteRepository.findByClient(clientId),
+    interventionRepository.findSiteIdsByClient(clientId),
+  ]);
+  const reported = new Set(reportedSiteIds.map(String));
+  return sites.map((site) => ({ ...site, hasInterventions: reported.has(String(site._id)) }));
 }
 
 async function createClientSite(clientId, validatedSite) {
@@ -39,7 +45,7 @@ async function updateClientSite(clientId, siteId, updates) {
 
   const changesLocation = updates.location !== undefined;
   const changesSector = updates.secteur !== undefined;
-  if ((changesLocation || changesSector) && await siteRepository.hasInterventions(siteId)) {
+  if ((changesLocation || changesSector) && await interventionRepository.existsBySite(siteId)) {
     throw new AppError(
       "The site location and sector cannot be changed after the first report",
       409,

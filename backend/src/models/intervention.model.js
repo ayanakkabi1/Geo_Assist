@@ -1,6 +1,15 @@
 import mongoose from "mongoose";
 import geoPointSchema from "./geo-point.schema.js";
 
+const noteSchema = new mongoose.Schema(
+  {
+    auteur: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    texte: { type: String, required: true, trim: true, minlength: 1, maxlength: 1000 },
+    createdAt: { type: Date, default: Date.now },
+  },
+  { _id: true },
+);
+
 const interventionSchema = new mongoose.Schema(
   {
     titre: {
@@ -42,9 +51,18 @@ const interventionSchema = new mongoose.Schema(
       default: "A_PRENDRE_EN_CHARGE",
       required: true,
     },
-    closedAt: {
+    dateCloture: {
       type: Date,
     },
+    historique: [
+      {
+        action: { type: String, required: true },
+        statut: { type: String },
+        auteur: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+        date: { type: Date, default: Date.now, required: true },
+      },
+    ],
+    notes: [noteSchema],
   },
   { timestamps: true, collection: "interventions" },
 );
