@@ -116,6 +116,10 @@ async function takeIntervention(technicianId, interventionId, rayonKm) {
 }
 
 async function updateInterventionStatus(technicianId, interventionId, nextStatut) {
+  if (!/^[a-f\d]{24}$/i.test(interventionId)) {
+    throw new AppError("Invalid intervention ID", 400, "BAD_REQUEST");
+  }
+
   if (!["EN_COURS", "TERMINEE"].includes(nextStatut)) {
     throw new AppError("Invalid intervention status", 400, "BAD_REQUEST");
   }
