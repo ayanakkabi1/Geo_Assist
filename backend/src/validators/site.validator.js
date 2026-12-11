@@ -25,4 +25,10 @@ const createSiteValidator = z.object({
   location: geoJsonPointSchema,
 });
 
+const updateSiteValidator = createSiteValidator.partial().refine(
+  (site) => Object.keys(site).length > 0,
+  "At least one field must be provided",
+);
+
+export { updateSiteValidator };
 export default createSiteValidator;

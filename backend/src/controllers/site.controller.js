@@ -18,6 +18,17 @@ async function createMySiteHandler(req, res) {
 
 const handleCreateMySite = asyncHandler(createMySiteHandler);
 
+async function updateMySiteHandler(req, res) {
+  const site = await siteService.updateClientSite(
+    req.auth.userId,
+    req.params.id,
+    req.validatedBody,
+  );
+  res.status(200).json({ success: true, site });
+}
+
+const handleUpdateMySite = asyncHandler(updateMySiteHandler);
+
 function getMySites(req, res, next) {
   return handleGetMySites(req, res, next);
 }
@@ -26,4 +37,8 @@ function createMySite(req, res, next) {
   return handleCreateMySite(req, res, next);
 }
 
-export { createMySite, getMySites };
+function updateMySite(req, res, next) {
+  return handleUpdateMySite(req, res, next);
+}
+
+export { createMySite, getMySites, updateMySite };
