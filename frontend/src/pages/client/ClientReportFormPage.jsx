@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import { requestApi } from '../../lib/api';
 
@@ -10,7 +10,6 @@ const labelClass =
 
 export default function ClientReportFormPage() {
   const { token } = useAuth();
-  const navigate = useNavigate();
   const [sites, setSites] = useState([]);
   const [titre, setTitre] = useState('');
   const [description, setDescription] = useState('');

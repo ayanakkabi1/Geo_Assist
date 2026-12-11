@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
 const linkClass = ({ isActive }) =>
@@ -13,8 +13,14 @@ const mobileLinkClass = ({ isActive }) =>
   }`;
 
 export default function ClientLayout() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#EAEAEA]">
@@ -49,12 +55,13 @@ export default function ClientLayout() {
             <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#343434] text-[10px] font-bold uppercase tracking-wide text-white">
               Client
             </span>
-            <Link
-              to="/login"
+            <button
+              type="button"
+              onClick={handleLogout}
               className="hidden text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9A9A] hover:text-white sm:block"
             >
               Quitter
-            </Link>
+            </button>
             <button
               type="button"
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -83,13 +90,16 @@ export default function ClientLayout() {
             <NavLink to="/client/signalements" className={mobileLinkClass} onClick={() => setMenuOpen(false)}>
               Signalements
             </NavLink>
-            <Link
-              to="/login"
-              onClick={() => setMenuOpen(false)}
-              className="mt-1 border-t border-[#2A2A2A] px-3 py-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#9A9A9A]"
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                handleLogout();
+              }}
+              className="mt-1 w-full border-t border-[#2A2A2A] px-3 py-2.5 text-left text-[13px] font-semibold uppercase tracking-[0.14em] text-[#9A9A9A]"
             >
               Quitter
-            </Link>
+            </button>
           </nav>
         )}
       </header>

@@ -1,10 +1,23 @@
 import { Router } from "express";
-import { createMyIntervention, getMyIntervention, getMyInterventions, getNearbyInterventions } from "../controllers/intervention.controller.js";
+import {
+  createMyIntervention,
+  getMyIntervention,
+  getMyInterventions,
+  getNearbyInterventions,
+  takeIntervention,
+  updateInterventionStatus,
+  addInterventionNote,
+} from "../controllers/intervention.controller.js";
 import authMiddleware from "../middlewares/auth.middleware.js";
 import requireRole from "../middlewares/role.middleware.js";
 import validate from "../middlewares/validate.middleware.js";
 import createInterventionValidator from "../validators/intervention.validator.js";
-import { listInterventionQueryValidator, nearbyInterventionQueryValidator } from "../validators/intervention.validator.js";
+import {
+  listInterventionQueryValidator,
+  nearbyInterventionQueryValidator,
+  updateInterventionStatusValidator,
+  addInterventionNoteValidator,
+} from "../validators/intervention.validator.js";
 import validateQuery from "../middlewares/validate-query.middleware.js";
 
 const router = Router();
@@ -17,10 +30,32 @@ router.get(
   getNearbyInterventions,
 );
 
+router.patch(
+  "/:id/prise-en-charge",
+  authMiddleware,
+  requireRole("TECHNICIEN"),
+  validateQuery(nearbyInterventionQueryValidator),
+  takeIntervention,
+);
+
+router.patch(
+  "/:id/statut",
+  authMiddleware,
+  requireRole("TECHNICIEN"),
+  validate(updateInterventionStatusValidator),
+  updateInterventionStatus,
+);
+
+router.post(
+  "/:id/notes",
+  authMiddleware,
+  validate(addInterventionNoteValidator),
+  addInterventionNote,
+);
+
 router.get(
   "/",
   authMiddleware,
-  requireRole("CLIENT"),
   validateQuery(listInterventionQueryValidator),
   getMyInterventions,
 );
@@ -28,7 +63,6 @@ router.get(
 router.get(
   "/:id",
   authMiddleware,
-  requireRole("CLIENT"),
   getMyIntervention,
 );
 

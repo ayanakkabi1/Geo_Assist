@@ -108,7 +108,7 @@ export default function TechnicienStatusCard() {
         setLocating(false);
         savePosition([position.coords.latitude, position.coords.longitude]);
       },
-      (geoErrorObj) => {
+      () => {
         setLocating(false);
         setGeoError(
           'Position refusée ou indisponible. Choisissez manuellement votre position sur la carte.',

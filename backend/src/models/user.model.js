@@ -29,6 +29,10 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    assignmentLock: {
+      type: Boolean,
+      default: false,
+    },
     lastPosition: {
       type: geoPointSchema,
     },
