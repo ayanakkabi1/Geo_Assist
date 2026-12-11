@@ -6,4 +6,10 @@ const createInterventionValidator = z.object({
   site: z.string().regex(/^[a-f\d]{24}$/i, "A valid site ID is required"),
 });
 
+const listInterventionQueryValidator = z.object({
+  statut: z.enum(["A_PRENDRE_EN_CHARGE", "AFFECTEE", "EN_COURS", "TERMINEE"]).optional(),
+  secteur: z.string().regex(/^[a-f\d]{24}$/i, "A valid sector ID is required").optional(),
+});
+
+export { listInterventionQueryValidator };
 export default createInterventionValidator;
