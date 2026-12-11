@@ -47,7 +47,7 @@ const userData = [
 const sectorData = [
   { code: "SAFI-NORD", libelle: "Safi Nord", isActive: true },
   { code: "SAFI-CENTRE", libelle: "Safi Centre", isActive: true },
-  { code: "SAFI-SUD", libelle: "Safi Sud", isActive: true },
+  { code: "SAFI-SUD", libelle: "Safi Sud", isActive: false },
 ];
 
 const siteData = [
@@ -125,8 +125,7 @@ const interventionData = [
     titre: "Diagnostic du groupe électrogène",
     description: "Le groupe ne démarre pas correctement.",
     siteName: "Station Sud",
-    statut: "EN_COURS",
-    technicianEmail: "tech2@geoassist.local",
+    statut: "A_PRENDRE_EN_CHARGE",
   },
   {
     titre: "Remplacement du capteur de température",
@@ -134,7 +133,7 @@ const interventionData = [
     siteName: "Centrale côtière",
     statut: "TERMINEE",
     technicianEmail: "tech1@geoassist.local",
-    closedAt: new Date("2026-01-15T14:00:00.000Z"),
+    dateCloture: new Date("2026-01-15T14:00:00.000Z"),
   },
   {
     titre: "Vérification de l’alarme incendie",
@@ -154,7 +153,7 @@ const interventionData = [
     siteName: "Entrepôt Centre",
     statut: "TERMINEE",
     technicianEmail: "tech2@geoassist.local",
-    closedAt: new Date("2026-01-18T10:30:00.000Z"),
+    dateCloture: new Date("2026-01-18T10:30:00.000Z"),
   },
   {
     titre: "Entretien préventif du tableau",
@@ -186,7 +185,7 @@ const seed = async () => {
     for (const data of userData) {
       const { email, ...fields } = data;
       const update = {
-        $set: { ...fields, email, passwordHash },
+        $set: { ...fields, email, passwordHash, assignmentLock: false },
       };
 
       if (!data.lastPosition) {
@@ -227,10 +226,47 @@ const seed = async () => {
 
     for (const data of interventionData) {
       const site = sitesByName.get(data.siteName);
-      const { siteName, technicianEmail, closedAt, ...fields } = data;
+      const { siteName, technicianEmail, dateCloture, ...fields } = data;
+      const technician = technicianEmail ? usersByEmail.get(technicianEmail) : null;
+      const createdDate = dateCloture
+        ? new Date(dateCloture.getTime() - 3 * 60 * 60 * 1000)
+        : new Date(Date.now() - 3 * 60 * 60 * 1000);
+      const assignedDate = dateCloture
+        ? new Date(dateCloture.getTime() - 2 * 60 * 60 * 1000)
+        : new Date(Date.now() - 2 * 60 * 60 * 1000);
+      const history = [
+        {
+          action: "CREATION",
+          statut: "A_PRENDRE_EN_CHARGE",
+          auteur: site.client,
+          date: createdDate,
+        },
+      ];
+      if (data.statut !== "A_PRENDRE_EN_CHARGE" && technician) {
+        history.push({
+          action: "PRISE_EN_CHARGE",
+          statut: "AFFECTEE",
+          auteur: technician._id,
+          date: assignedDate,
+        });
+      }
+      if (["EN_COURS", "TERMINEE"].includes(data.statut) && technician) {
+        history.push({
+          action: "EN_COURS",
+          statut: "EN_COURS",
+          auteur: technician._id,
+          date: dateCloture ? new Date(dateCloture.getTime() - 60 * 60 * 1000) : new Date(Date.now() - 60 * 60 * 1000),
+        });
+      }
+      if (data.statut === "TERMINEE" && technician) {
+        history.push({ action: "TERMINEE", statut: "TERMINEE", auteur: technician._id, date: dateCloture });
+      }
       const update = {
         $set: {
           ...fields,
+          createdAt: createdDate,
+          updatedAt: new Date(),
+          historique: history,
           client: site.client,
           site: site._id,
           secteur: site.secteur,
@@ -241,23 +277,27 @@ const seed = async () => {
         },
       };
 
-      if (technicianEmail) {
-        update.$set.technicien = usersByEmail.get(technicianEmail)._id;
+      if (technician) {
+        update.$set.technicien = technician._id;
       } else {
         update.$unset = { technicien: "" };
       }
 
-      if (closedAt) {
-        update.$set.closedAt = closedAt;
+      if (dateCloture) {
+        update.$set.dateCloture = dateCloture;
       } else {
         update.$unset ??= {};
-        update.$unset.closedAt = "";
+        update.$unset.dateCloture = "";
       }
 
-      await Intervention.findOneAndUpdate({ titre: data.titre }, update, options);
+      await Intervention.findOneAndUpdate(
+        { titre: data.titre },
+        update,
+        { ...options, timestamps: false },
+      );
     }
 
-    console.log("Seed complete: 2 clients, 2 technicians, 3 sectors, 6 sites, 10 interventions.");
+    console.log("Seed complete: 2 clients, 2 technicians, 3 sectors (1 inactive), 6 sites, 10 interventions.");
   } finally {
     await mongoose.disconnect();
   }
