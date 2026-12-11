@@ -23,6 +23,22 @@ function findById(interventionId) {
     .populate("technicien", "nom email");
 }
 
-const interventionRepository = { create, findByClient, findById };
+function findNearby(position, rayonKm) {
+  return Intervention.aggregate([
+    {
+      $geoNear: {
+        near: position,
+        key: "location",
+        distanceField: "distanceMetres",
+        maxDistance: rayonKm * 1000,
+        spherical: true,
+        query: { statut: "A_PRENDRE_EN_CHARGE" },
+      },
+    },
+    { $limit: 5 },
+  ]);
+}
+
+const interventionRepository = { create, findByClient, findById, findNearby };
 
 export default interventionRepository;
