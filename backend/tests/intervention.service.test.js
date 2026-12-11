@@ -80,18 +80,17 @@ describe("interventionService.takeIntervention", () => {
   });
 
   test.each([
-    ["unavailable", { isAvailable: false }, false],
-    ["already busy", {}, true],
-  ])("rejects a technician who is %s", async (_reason, userChanges, isBusy) => {
+    { raison: "indisponible", disponible: false, missionActive: false },
+    { raison: "déjà occupé", disponible: true, missionActive: true },
+  ])("refuse un technicien $raison", async ({ disponible, missionActive }) => {
     userRepository.findById.mockResolvedValue({
       _id: technicianId,
       role: "TECHNICIEN",
-      isAvailable: true,
+      isAvailable: disponible,
       lastPosition: position,
       assignmentLock: false,
-      ...userChanges,
     });
-    interventionRepository.hasActiveMission.mockResolvedValue(isBusy);
+    interventionRepository.hasActiveMission.mockResolvedValue(missionActive);
 
     await expect(
       interventionService.takeIntervention(technicianId, interventionId, 10),
