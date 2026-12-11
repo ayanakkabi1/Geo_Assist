@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import GeoMap from '../../components/map/GeoMap';
 import TechnicienStatusCard from '../../components/technicien/TechnicienStatusCard';
+import TechnicienMapCard from '../../components/technicien/TechnicienMapCard';
 
 const sampleMissions = [
   {
@@ -105,17 +105,7 @@ export default function TechDashboard() {
           </div>
         </div>
 
-        <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-4 sm:p-5">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#7A7A7A]">
-              Carte des interventions
-            </h3>
-            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A7A7A]">
-              {sampleMissions.length} marqueur{sampleMissions.length > 1 ? 's' : ''}
-            </span>
-          </div>
-          <GeoMap markers={sampleMissions} />
-        </div>
+        <TechnicienMapCard markers={sampleMissions} />
       </div>
     </section>
   );

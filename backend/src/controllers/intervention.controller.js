@@ -25,4 +25,12 @@ const getMyIntervention = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, intervention });
 });
 
-export { createMyIntervention, getMyIntervention, getMyInterventions };
+const getNearbyInterventions = asyncHandler(async (req, res) => {
+  const interventions = await interventionService.listNearbyInterventions(
+    req.auth.userId,
+    req.validatedQuery.rayon,
+  );
+  res.status(200).json({ success: true, interventions });
+});
+
+export { createMyIntervention, getMyIntervention, getMyInterventions, getNearbyInterventions };
