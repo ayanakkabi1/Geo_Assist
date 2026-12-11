@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import GeoMap from '../../components/map/GeoMap';
+import TechnicienStatusCard from '../../components/technicien/TechnicienStatusCard';
 
 const sampleMissions = [
   {
@@ -43,6 +44,8 @@ export default function TechDashboard() {
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="space-y-6">
+          <TechnicienStatusCard />
+
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A7A7A]">

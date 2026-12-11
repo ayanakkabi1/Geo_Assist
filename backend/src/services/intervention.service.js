@@ -34,6 +34,25 @@ async function createClientIntervention(clientId, { titre, description, site: si
   });
 }
 
-const interventionService = { createClientIntervention };
+function listClientInterventions(clientId, filters) {
+  return interventionRepository.findByClient(clientId, filters);
+}
+
+async function getClientIntervention(clientId, interventionId) {
+  const intervention = await interventionRepository.findById(interventionId);
+  if (!intervention) {
+    throw new AppError("Intervention not found", 404, "NOT_FOUND");
+  }
+  if (String(intervention.client) !== String(clientId)) {
+    throw new AppError("You do not own this intervention", 403, "FORBIDDEN");
+  }
+  return intervention;
+}
+
+const interventionService = {
+  createClientIntervention,
+  listClientInterventions,
+  getClientIntervention,
+};
 
 export default interventionService;

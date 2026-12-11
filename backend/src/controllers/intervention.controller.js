@@ -1,6 +1,14 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import interventionService from "../services/intervention.service.js";
 
+const getMyInterventions = asyncHandler(async (req, res) => {
+  const interventions = await interventionService.listClientInterventions(
+    req.auth.userId,
+    req.validatedQuery,
+  );
+  res.status(200).json({ success: true, interventions });
+});
+
 const createMyIntervention = asyncHandler(async (req, res) => {
   const intervention = await interventionService.createClientIntervention(
     req.auth.userId,
@@ -9,4 +17,12 @@ const createMyIntervention = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, intervention });
 });
 
-export { createMyIntervention };
+const getMyIntervention = asyncHandler(async (req, res) => {
+  const intervention = await interventionService.getClientIntervention(
+    req.auth.userId,
+    req.params.id,
+  );
+  res.status(200).json({ success: true, intervention });
+});
+
+export { createMyIntervention, getMyIntervention, getMyInterventions };
