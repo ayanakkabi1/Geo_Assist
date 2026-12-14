@@ -147,6 +147,10 @@ async function updateInterventionStatus(technicianId, interventionId, nextStatut
 }
 
 async function addInterventionNote(userId, interventionId, texte) {
+  if (!/^[a-f\d]{24}$/i.test(interventionId)) {
+    throw new AppError("Invalid intervention ID", 400, "BAD_REQUEST");
+  }
+
   const intervention = await interventionRepository.findById(interventionId);
   if (!intervention) throw new AppError("Intervention not found", 404, "NOT_FOUND");
   const isParticipant =
