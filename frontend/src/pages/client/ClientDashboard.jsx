@@ -9,6 +9,11 @@ export default function ClientDashboard() {
   const [sites, setSites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [dateDebut, setDateDebut] = useState('');
+  const [dateFin, setDateFin] = useState('');
+  const [stats, setStats] = useState([]);
+  const [statsLoading, setStatsLoading] = useState(true);
+  const [statsError, setStatsError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -28,6 +33,30 @@ export default function ClientDashboard() {
       active = false;
     };
   }, [token]);
+
+  useEffect(() => {
+    let active = true;
+
+    const params = new URLSearchParams();
+    if (dateDebut) params.set('dateDebut', dateDebut);
+    if (dateFin) params.set('dateFin', dateFin);
+    const query = params.toString();
+
+    requestApi(`/api/statistiques/secteurs${query ? `?${query}` : ''}`, token)
+      .then((result) => {
+        if (active) setStats(result.statistiques ?? []);
+      })
+      .catch((requestError) => {
+        if (active) setStatsError(requestError.message);
+      })
+      .finally(() => {
+        if (active) setStatsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [token, dateDebut, dateFin]);
 
   const markers = sites
     .filter((site) => site.location?.coordinates)
@@ -125,6 +154,88 @@ export default function ClientDashboard() {
             >
               Nouveau signalement
             </Link>
+          </div>
+
+          <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#7A7A7A]">
+                Indicateurs par secteur
+              </h3>
+              <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#7A7A7A]">
+                <label className="flex items-center gap-1.5">
+                  Du
+                  <input
+                    type="date"
+                    value={dateDebut}
+                    onChange={(event) => {
+                      setDateDebut(event.target.value);
+                      setStatsLoading(true);
+                    }}
+                    className="rounded-[3px] border border-[#D4D4D4] bg-white px-2 py-1.5 text-[12px] text-[#141414] outline-none focus:border-[#141414]"
+                  />
+                </label>
+                <label className="flex items-center gap-1.5">
+                  Au
+                  <input
+                    type="date"
+                    value={dateFin}
+                    onChange={(event) => {
+                      setDateFin(event.target.value);
+                      setStatsLoading(true);
+                    }}
+                    className="rounded-[3px] border border-[#D4D4D4] bg-white px-2 py-1.5 text-[12px] text-[#141414] outline-none focus:border-[#141414]"
+                  />
+                </label>
+              </div>
+            </div>
+
+            {statsError ? (
+              <p role="alert" className="mt-4 rounded-[3px] border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+                {statsError}
+              </p>
+            ) : statsLoading ? (
+              <p className="mt-4 text-[13px] text-[#7A7A7A]">Chargement des indicateurs…</p>
+            ) : stats.length === 0 ? (
+              <p className="mt-4 text-[13px] text-[#7A7A7A]">
+                Aucune intervention sur la période.
+              </p>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[420px] text-left text-[13px]">
+                  <thead>
+                    <tr className="border-b border-[#EFEFEF] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A7A7A]">
+                      <th className="pb-2 pr-3">Secteur</th>
+                      <th className="pb-2 pr-3 text-right">Total</th>
+                      <th className="pb-2 pr-3 text-right">Terminées</th>
+                      <th className="pb-2 text-right">Délai moyen</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.map((row) => (
+                      <tr
+                        key={row.secteurId}
+                        className="border-b border-[#F3F3F3] last:border-0"
+                      >
+                        <td className="py-2.5 pr-3 font-medium text-[#141414]">
+                          {row.secteur}
+                        </td>
+                        <td className="py-2.5 pr-3 text-right text-[#141414]">
+                          {row.totalInterventions}
+                        </td>
+                        <td className="py-2.5 pr-3 text-right text-[#16845B]">
+                          {row.interventionsTerminees}
+                        </td>
+                        <td className="py-2.5 text-right text-[#141414]">
+                          {row.delaiMoyenMinutes != null
+                            ? `${Math.round(row.delaiMoyenMinutes)} min`
+                            : 'Non renseigné'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
 
