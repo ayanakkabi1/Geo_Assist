@@ -216,10 +216,10 @@ export default function InterventionDetail({
 
           <div className="rounded-[3px] border border-[#D4D4D4] bg-white p-5">
             <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#7A7A7A]">
-              Notes
+              Observations
             </h3>
             {notes.length === 0 ? (
-              <p className="mt-3 text-[13px] text-[#7A7A7A]">Aucune note pour le moment.</p>
+              <p className="mt-3 text-[13px] text-[#7A7A7A]">Aucune observation pour le moment.</p>
             ) : (
               <ul className="mt-4 space-y-3">
                 {notes.map((entry) => (
@@ -240,18 +240,30 @@ export default function InterventionDetail({
 
             {isClosed ? (
               <p className="mt-4 rounded-[3px] border border-[#EFEFEF] bg-[#F7F7F7] px-3 py-2 text-[12px] text-[#7A7A7A]">
-                Intervention clôturée — l’ajout de notes n’est plus possible.
+                Intervention clôturée — l’ajout d’observations n’est plus possible.
               </p>
             ) : (
               <form onSubmit={submitNote} className="mt-4 space-y-3">
-                <textarea
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
-                  rows={3}
-                  maxLength={1000}
-                  placeholder="Ajouter une note (visible par le client et le technicien)…"
-                  className="w-full rounded-[3px] border border-[#D4D4D4] bg-white px-4 py-3 text-[14px] text-[#141414] outline-none transition focus:border-[#141414]"
-                />
+                <div className="relative">
+                  <textarea
+                    value={note}
+                    onChange={(event) => setNote(event.target.value.slice(0, 1000))}
+                    rows={3}
+                    maxLength={1000}
+                    placeholder="Ajouter une observation (visible par le client et le technicien)…"
+                    className="w-full rounded-[3px] border border-[#D4D4D4] bg-white px-4 py-3 pr-16 text-[14px] text-[#141414] outline-none transition focus:border-[#141414]"
+                  />
+                  <span
+                    className={`pointer-events-none absolute bottom-2 right-3 text-[11px] font-medium ${
+                      note.length >= 1000 ? 'text-[#F24E1E]' : 'text-[#7A7A7A]'
+                    }`}
+                  >
+                    {note.length}/1000
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#7A7A7A]">
+                  Maximum 1000 caractères.
+                </p>
                 {noteError && (
                   <p role="alert" className="text-[12px] text-[#F24E1E]">
                     {noteError}
