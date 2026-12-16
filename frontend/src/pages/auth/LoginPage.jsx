@@ -40,7 +40,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col overflow-y-auto bg-[#EAEAEA] lg:h-screen lg:overflow-hidden">
+    <main className="flex min-h-screen w-full flex-col overflow-y-auto bg-[#EAEAEA] lg:h-screen lg:flex-row lg:overflow-hidden">
       {/* Panneau Carbon — 744px */}
       <section
         className="relative hidden w-[51.67%] flex-col justify-between overflow-hidden bg-[#141414] px-16 py-12 lg:flex"

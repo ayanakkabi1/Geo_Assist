@@ -54,6 +54,34 @@ npm run dev
 
 Ou séparément : `npm run dev --prefix backend` et `npm run dev --prefix frontend`.
 
+## Déploiement avec Docker
+
+L’application peut être déployée sur un serveur (VPS, machine locale exposée) avec Docker Compose. Trois services sont démarrés : `mongo` (MongoDB 7), `backend` (API Express) et `frontend` (build Vite servi par nginx, avec proxy `/api` vers le backend).
+
+```bash
+cp .env.example .env   # définissez JWT_SECRET et SEED_PASSWORD
+docker compose up -d --build
+```
+
+- Frontend : `http://<hôte>:8888`
+- API : `http://<hôte>:5000/api` (healthcheck : `/api/health`)
+- Swagger UI : `http://<hôte>:5000/api-docs`
+
+Initialiser les données de démonstration :
+
+```bash
+docker compose exec backend node src/scripts/seed.js
+```
+
+Pour la production, changez les ports exposés, placez l’application derrière un reverse proxy HTTPS (nginx, Caddy, Traefik) et utilisez un `JWT_SECRET` aléatoire long. Les données MongoDB persistent dans le volume `mongo-data`.
+
+## CI
+
+Une GitHub Actions workflow (`.github/workflows/ci.yml`) exécute à chaque push sur `main`/`dev` et à chaque pull request :
+
+- **backend** : `npm ci` puis `npm test` (Jest)
+- **frontend** : `npm ci`, `npm run lint` (ESLint) et `npm run build` (Vite)
+
 ## Seed de développement
 
 Depuis la racine du dépôt :
